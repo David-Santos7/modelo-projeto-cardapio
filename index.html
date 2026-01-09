@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabor de Casa | Menu Select</title>
+    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"
+    />
+    
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    
+    <header class="hero-header">
+      <div class="hero-overlay"></div>
+
+      <nav class="navbar">
+        <div class="nav-left">
+        <div class="social-group">
+    
+    <a href="https://www.facebook.com/" target="_blank" class="social-link facebook">
+      <i class="fab fa-facebook"></i>
+    </a>
+
+    <a href="https://www.instagram.com/" target="_blank" class="social-link instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="https://www.tiktok.com/" target="_blank" class="social-link tiktok">
+      <i class="fab fa-tiktok"></i>
+    </a>
+
+    <a href="https://www.linkedin.com/" target="_blank" class="social-link linkedin">
+      <i class="fab fa-linkedin"></i>
+    </a>
+
+  </div>
+        </div>
+
+       <div class="nav-center">
+  <h2 class="brand-logo">
+    
+    <a href="https://www.instagram.com/SEU_INSTAGRAM_AQUI" target="_blank" title="Visite nosso Instagram">
+      <img src="./logo-bar-zezo.png" alt="Bar do Zezo" class="nav-logo-img">
+    </a>
+    
+    <span>SABOR <span class="thin">DE CASA</span></span>
+
+    </h2>
+</div>
+
+        <div class="nav-right">
+          <a href="#" class="nav-link hide-mobile">BLOG</a>
+          
+          <a href="https://wa.me/5511999999999" target="_blank" class="cta-btn whatsapp-btn">
+          <i class="fab fa-whatsapp"></i> Contato</a>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <h3 class="hero-subtitle">RESTAURANTES EM SÃO PAULO</h3>
+        <h1 class="hero-title">
+          PEÇA DOIS PRATOS, PAGUE APENAS UM.<br />
+          ASSINE E GANHE DESCONTOS EXCLUSIVOS.
+        </h1>
+
+        <button class="info-trigger-btn">
+          <i class="fas fa-store"></i>
+          <span>Ver Horários e Pagamento</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="section-title-bar">
+      <h3>Nossa Seleção Gastronômica</h3>
+    </div>
+
+    <section class="menu">
+      <div class="btn-container"></div>
+      <div class="section-center"></div>
+    </section>
+
+    <div class="modal-overlay">
+      <div class="modal-container">
+        <button class="close-modal-btn">
+          <i class="fas fa-times"></i>
+        </button>
+  
+        <div class="modal-header">
+          <div class="modal-logo-circle">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h2>Horários de Funcionamento</h2>
+        </div>
+  
+        <div class="modal-body">
+          <div class="delivery-time">
+            <i class="fas fa-motorcycle"></i> Tempo médio: <strong>40-60 min</strong>
+          </div>
+  
+          <div class="info-section">
+            <h3>Horário de Funcionamento</h3>
+            <ul class="hours-list">
+              <li><span>DOM</span> <span>08:00 às 18:00</span></li>
+              <li><span>SEG</span> <span>Fechado</span></li>
+              <li><span>TER a QUI</span> <span>08:00 às 18:00</span></li>
+              <li><span>SEX e SÁB</span> <span>08:00 às 22:00</span></li>
+            </ul>
+          </div>
+  
+          <div class="info-section">
+            <h3>Pagamento na Entrega</h3>
+            <div class="payment-badges">
+              <span class="badge">Dinheiro</span>
+              <span class="badge">Cartão Crédito/Débito</span>
+              <span class="badge">PIX</span>
+              <span class="badge">VR</span>
+            </div>
+          </div>
+  
+          <div class="modal-footer">
+            <p>Estamos localizado: Soldado de PM gilberto Augustinho.</p>
+            <p>SABOR DE CASA LTDA - CNPJ: 00.000.000/0001-99</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-item-overlay">
+      <div class="modal-item-container">
+        <button class="close-item-btn">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-item-content">
+          <div class="item-header-details">
+             <img src="" class="item-modal-img" alt="Foto do prato">
+             <div class="item-details-text">
+                <h3 class="item-modal-title">Nome do Prato</h3>
+                <h4 class="item-modal-price">R$ 0,00</h4>
+             </div>
+          </div>
+          
+          <div class="item-observation">
+             <input type="text" placeholder="Alguma observação? Ex: Sem cebola" class="obs-input">
+          </div>
+
+          <div class="item-controls">
+             <div class="qty-selector">
+                <button class="qty-btn minus"><i class="fas fa-minus"></i></button>
+                <span class="qty-value">1</span>
+                <button class="qty-btn plus"><i class="fas fa-plus"></i></button>
+             </div>
+             <button class="trash-btn" title="Cancelar"><i class="fas fa-trash"></i></button>
+          </div>
+
+          <div class="item-summary">
+             <div class="summary-row">
+               <span>Subtotal</span> <span class="modal-subtotal">R$ 0,00</span>
+             </div>
+             <div class="summary-row">
+               <span>Entrega</span> <span class="modal-delivery" style="color: #058f46; font-weight: bold;">Grátis</span>
+             </div>
+             <div class="summary-row total-row">
+               <span>Total</span> <span class="modal-total">R$ 0,00</span>
+             </div>
+          </div>
+          
+          <button class="add-cart-btn">ADICIONAR AO PEDIDO</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-floating-btn">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count">0</span>
+      <span>Meu Pedido</span>
+    </div>
+
+    <div class="modal-cart-overlay">
+      <div class="modal-cart-container">
+        
+        <button class="close-cart-btn">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-header">
+          <div class="modal-logo-circle">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <h2>Seu Pedido</h2>
+        </div>
+
+        <div class="modal-body">
+          <div class="cart-items-container">
+            <p class="empty-cart-msg">Seu carrinho está vazio :(</p>
+          </div>
+
+          <div class="cart-total-row">
+            <span>Total do Pedido:</span>
+            <span class="cart-final-total">R$ 0.00</span>
+          </div>
+
+          <div class="cart-address">
+            <h3>Endereço de Entrega:</h3>
+            <input type="text" id="address-input" placeholder="Rua, número, bairro e complemento..." />
+          </div>
+
+          <button class="finalize-btn">
+            <i class="fab fa-whatsapp"></i> CONCLUIR PEDIDO NO ZAP
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+  <div class="footer-content">
+    
+    <div class="footer-logo">
+      <img src="./logo-bar-zezo.png" alt="Logo Bar do Zezo">
+    </div>
+
+    <div class="social-group">
+      <a href="https://www.facebook.com/" target="_blank" class="social-link facebook">
+        <i class="fab fa-facebook"></i>
+      </a>
+      <a href="https://www.instagram.com/" target="_blank" class="social-link instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.tiktok.com/" target="_blank" class="social-link tiktok">
+        <i class="fab fa-tiktok"></i>
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank" class="social-link linkedin">
+        <i class="fab fa-linkedin"></i>
+      </a>
+    </div>
+
+    <div class="footer-credits">
+      <p>&copy; 2026 Sabor de Casa - Bar do Zezo. Todos os direitos reservados.</p>
+      <p class="dev-credit">Desenvolvido por: <a href="https://www.linkedin.com/in/david-santos-souza-130151260/" target="_blank"><strong>David Santos</strong></a></p>
+    </div>
+
+  </div>
+</footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

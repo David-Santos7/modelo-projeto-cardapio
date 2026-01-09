@@ -1,0 +1,342 @@
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS DA PÁGINA
+   ========================================= */
+body {
+    background-color: #f4f4f4; /* Fundo cinza claro para destacar os cartões brancos */
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. NAVBAR (TOPO)
+   ========================================= */
+.checkout-nav {
+    background-color: var(--clr-black); /* Usa preto do styles.css */
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--clr-white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.back-btn {
+    color: var(--clr-primary); /* Dourado */
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.back-btn:hover { color: var(--clr-white); }
+
+/* =========================================
+   3. LAYOUT PRINCIPAL (GRID)
+   ========================================= */
+.checkout-container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    display: grid;
+    /* Coluna da Esquerda (Formulários) maior que a Direita (Resumo) */
+    grid-template-columns: 1.5fr 1fr; 
+    gap: 2rem;
+    padding: 0 1rem;
+    padding-bottom: 3rem;
+}
+
+/* Estilo dos Cartões Brancos (Containers) */
+.form-group, .summary-card {
+    background: var(--clr-white);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+/* Títulos das Seções */
+h3 {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--clr-black);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+h3 i { color: var(--clr-primary); }
+
+/* =========================================
+   4. FORMULÁRIOS E INPUTS
+   ========================================= */
+.input-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0; /* Margem controlada pelo input */
+}
+
+input {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    font-family: var(--ff-secondary);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 3px rgba(197, 157, 95, 0.2);
+}
+
+/* =========================================
+   5. OPÇÕES DE PAGAMENTO (CARTÕES VISUAIS)
+   ========================================= */
+.payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colunas de cartões */
+    gap: 1rem;
+}
+
+/* Esconde a bolinha padrão do rádio button */
+.payment-card input { display: none; }
+
+/* O visual do cartão */
+.card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #eee;
+    border-radius: var(--radius);
+    padding: 1.5rem 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--clr-grey-5);
+    background-color: #fafafa;
+}
+
+.card-content i {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: #ccc;
+    transition: var(--transition);
+}
+
+.card-content span { font-weight: bold; font-size: 0.9rem; }
+
+/* ESTADO SELECIONADO (CHECKED) */
+.payment-card input:checked + .card-content {
+    border-color: var(--clr-primary);
+    background-color: rgba(197, 157, 95, 0.08); /* Fundo dourado bem clarinho */
+    color: var(--clr-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(197, 157, 95, 0.2);
+}
+
+.payment-card input:checked + .card-content i { color: var(--clr-primary); }
+
+/* Campo de Troco */
+#troco-area label {
+    display: block;
+    color: var(--clr-grey-1);
+    margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   6. LISTA DE ITENS DO PEDIDO (COM FOTO)
+   ========================================= */
+.checkout-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px dashed #eee;
+}
+
+/* Caixa da Foto (Miniatura) */
+.checkout-item-img-box {
+    width: 65px;
+    height: 65px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    flex-shrink: 0; /* Garante que não vai amassar */
+    border: 1px solid #eee;
+    background-color: #fff;
+}
+
+.checkout-item-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Informações de Texto */
+.checkout-item-info {
+    flex-grow: 1; /* Ocupa o espaço restante */
+}
+
+.checkout-item-info strong {
+    color: var(--clr-primary);
+    margin-right: 0.3rem;
+}
+
+.checkout-item-obs {
+    display: block;
+    font-size: 0.8rem;
+    color: #999;
+    font-style: italic;
+    margin-top: 0.2rem;
+}
+
+/* Preço */
+.checkout-item-price {
+    font-weight: bold;
+    color: var(--clr-black);
+    font-size: 1rem;
+}
+
+/* =========================================
+   7. RODAPÉ DO RESUMO (TOTAL E BOTÃO)
+   ========================================= */
+.summary-divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 1.5rem 0;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.summary-total span:first-child { font-size: 1.1rem; color: var(--clr-grey-5); }
+.summary-total span:last-child {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--clr-primary); /* Valor total Dourado */
+}
+
+#send-order-btn {
+    width: 100%;
+    background-color: #25d366; /* Verde WhatsApp */
+    color: white;
+    border: none;
+    padding: 1.2rem;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+#send-order-btn:hover {
+    background-color: #128c7e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+#send-order-btn i { font-size: 1.3rem; }
+
+/* =========================================
+   8. RESPONSIVIDADE (CELULAR)
+   ========================================= */
+@media screen and (max-width: 850px) {
+    .checkout-container {
+        grid-template-columns: 1fr; /* Uma coluna só */
+    }
+
+    /* Inverte a ordem: Resumo aparece antes no celular? 
+       Geralmente formulário primeiro é melhor, mas se quiser inverter:
+       display: flex; flex-direction: column-reverse; 
+    */
+    
+    .input-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    #numero { width: 100% !important; }
+    
+    .payment-options {
+        grid-template-columns: 1fr; /* 1 cartão por linha */
+    }
+}
+
+/* =========================================
+   ÁREA DO PIX
+   ========================================= */
+#pix-area {
+    margin-top: 1.5rem;
+    background-color: #f8f9fa;
+    border: 1px dashed var(--clr-primary);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    text-align: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.pix-content p {
+    font-size: 0.9rem;
+    color: var(--clr-grey-5);
+    margin-bottom: 1rem;
+}
+
+.pix-img {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1rem auto;
+    border-radius: var(--radius);
+    border: 1px solid #ddd;
+}
+
+/* Caixa da Chave Pix (Input + Botão) */
+.pix-key-box {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+#pix-key {
+    margin-bottom: 0; /* Remove margem padrão */
+    background-color: #fff;
+    font-family: monospace;
+    font-size: 0.9rem;
+    text-align: center;
+    cursor: text;
+}
+
+#copy-pix-btn {
+    background-color: var(--clr-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+#copy-pix-btn:hover {
+    background-color: var(--clr-primary-hover);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
